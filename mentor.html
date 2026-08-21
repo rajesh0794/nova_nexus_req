@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply as Mentor — Nova Nexus 2027</title>
+    <link rel="icon" type="image/png" href="./assets/title.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="mentor.css" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-logo">
+        <img src="./assets/logo.png" alt="logo" />
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="homepage.html">About</a></li>
+        <li><a href="homepage.html#schedule">Schedule</a></li>
+        <li><a href="homepage.html#prizes">Prizes</a></li>
+        <li><a href="homepage.html#mentors">Mentors</a></li>
+        <li><a href="homepage.html#location">Location</a></li>
+        <li><a href="homepage.html#faq">FAQ</a></li>
+        <li><a href="./team.html">Team</a></li>
+        <li class="nav-register-item"><a href="./register.html" class="nav-register-mobile">Register Now</a></li>
+    </ul>
+
+    <a href="./register.html" class="register-btn">Register Now</a>
+
+    <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+<section class="register-hero">
+    <div class="register-content">
+
+        <div class="register-breadcrumb">
+            <a href="homepage.html">Home</a>
+            <span>/</span>
+            <a href="register.html">Register</a>
+            <span>/</span>
+            <strong>Apply as Mentor</strong>
+        </div>
+
+        <h1>Mentor Application</h1>
+        <h2>Guide. Inspire. Shape the Future.</h2>
+
+        <p class="event-info">
+            <strong>Event:</strong> Nova Nexus 2027 ·
+            <strong>Date:</strong> June 29, 2027
+        </p>
+
+        <p class="event-dates">
+            Applications close <strong>June 15, 2027</strong> ·
+            Confirmations by <strong>June 20, 2027</strong>
+        </p>
+
+        <p class="event-note">
+            Submitting this form does not guarantee selection.
+            Selected mentors will be contacted via email with onboarding details.
+        </p>
+
+    </div>
+</section>
+<section class="mentor-form-section" id="form">
+    <div class="mentor-form-container">
+        <form id="mentor-form">
+            <div class="mentor-form-header">
+                <div class="mentor-header-line"></div>
+                <h2>Mentor Registration</h2>
+                <p>Complete all sections to submit your mentor application.</p>
+            </div>
+            <div class="mentor-form-block">
+                <h3>Section 1 · Personal Details</h3>
+
+                <div class="input-group">
+                    <label>Full Name <span>*</span></label>
+                    <input type="text" id="mentorFullName" name="mentorFullName" placeholder="John Doe" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address <span>*</span></label>
+                    <input type="email" id="mentorEmail" name="mentorEmail" placeholder="example@gmail.com" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number <span>*</span></label>
+                    <input type="tel" id="mentorPhone" name="mentorPhone" placeholder="+91 9876543210" required />
+                </div>
+
+                <div class="input-group">
+                    <label>City / State <span>*</span></label>
+                    <input type="text" id="mentorCity" name="mentorCity" placeholder="City, State" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Current Organization / Company <span>*</span></label>
+                    <input type="text" id="mentorOrg" name="mentorOrg" placeholder="Company / Institution" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Designation / Role <span>*</span></label>
+                    <input type="text" id="mentorDesignation" name="mentorDesignation" placeholder="Senior Engineer / Professor" required />
+                </div>
+            </div>
+            <div class="mentor-form-block">
+                <h3>Section 2 · Technical Background</h3>
+
+                <div class="input-group">
+                    <label>Technical Skills <span>*</span></label>
+                    <small>List your primary technical skills and tools.</small>
+                    <input type="text" id="mentorSkills" name="mentorSkills" placeholder="React, AI/ML, Cloud, UI/UX, DevOps" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Years of Experience <span>*</span></label>
+                    <input type="text" id="mentorExperience" name="mentorExperience" placeholder="5+ Years" required />
+                </div>
+
+                <div class="input-group">
+                    <label>Area of Expertise <span>*</span></label>
+                    <small>Describe your domain expertise in detail.</small>
+                    <textarea id="mentorExpertise" name="mentorExpertise" rows="4" placeholder="Describe your expertise, projects, and domain knowledge..." required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Previous Mentoring / Judging Experience</label>
+                    <small>Hackathons, workshops, or events you have mentored or judged.</small>
+                    <textarea id="mentorPrevExp" name="mentorPrevExp" rows="3" placeholder="e.g. Judged at Smart India Hackathon 2024..."></textarea>
+                </div>
+            </div>
+            <div class="mentor-form-block">
+                <h3>Section 3 · Event Preferences</h3>
+
+                <div class="input-group">
+                    <label>Preferred Mentoring Role <span>*</span></label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorRole" value="Technical Mentor" required />
+                            Technical Mentor
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorRole" value="Judge" />
+                            Judge
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorRole" value="Both Mentor & Judge" />
+                            Both Mentor & Judge
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Preferred Event Track <span>*</span></label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="mentorTrack" value="Nova Nexus 24H Sprint" />
+                            Nova Nexus 24H Sprint
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="mentorTrack" value="Broken Web Fix Challenge" />
+                            Broken Web Fix Challenge
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="mentorTrack" value="MindRush Quiz Arena" />
+                            MindRush Quiz Arena
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Availability <span>*</span></label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorAvailability" value="Full Event (June 29)" required />
+                            Full Event (June 29)
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorAvailability" value="Morning Session Only" />
+                            Morning Session Only
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="radio" name="mentorAvailability" value="Afternoon Session Only" />
+                            Afternoon Session Only
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="mentor-form-block">
+                <h3>Section 4 · Portfolio & Profiles</h3>
+
+                <div class="input-group">
+                    <label>LinkedIn Profile <span>*</span></label>
+                    <input type="url" id="mentorLinkedin" name="mentorLinkedin" placeholder="https://linkedin.com/in/username" required />
+                </div>
+
+                <div class="input-group">
+                    <label>GitHub Profile</label>
+                    <input type="url" id="mentorGithub" name="mentorGithub" placeholder="https://github.com/username" />
+                </div>
+
+                <div class="input-group">
+                    <label>Portfolio / Website</label>
+                    <input type="url" id="mentorPortfolio" name="mentorPortfolio" placeholder="https://yourportfolio.com" />
+                </div>
+            </div>
+            <div class="mentor-form-block">
+                <h3>Section 5 · Confirmation</h3>
+
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="mentorConfirmAccurate" name="mentorConfirmAccurate" required />
+                        I confirm all information provided is accurate and up to date.
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="mentorConfirmConduct" name="mentorConfirmConduct" required />
+                        I agree to mentor participants professionally and uphold the event's code of conduct.
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="mentorConfirmReview" name="mentorConfirmReview" required />
+                        I understand that mentor selection is subject to review and approval.
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="mentorConfirmContact" name="mentorConfirmContact" required />
+                        I consent to being contacted regarding mentor onboarding and event updates.
+                    </label>
+                </div>
+
+                <button type="submit" class="mentor-submit-btn" id="mentorSubmitBtn">
+                    Submit Mentor Application
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+<section class="mentor-success-section" id="mentorSuccessSection" style="display:none;">
+    <div class="mentor-success-card">
+
+        <div class="mentor-success-top-line"></div>
+
+        <div class="mentor-success-icon">✓</div>
+
+        <h1>Application Submitted!</h1>
+
+        <p class="mentor-success-desc">
+            Thank you for applying as a mentor for Nova Nexus 2027.
+            Our team will review your application and get back to you shortly.
+        </p>
+
+        <div class="mentor-app-highlight">
+            <span>Your Application ID</span>
+            <div class="mentor-app-id-wrapper">
+                <h2 id="mentorApplicationIdDisplay">—</h2>
+                <button id="mentorCopyBtn" onclick="copyMentorId()">Copy ID</button>
+            </div>
+        </div>
+
+        <div class="mentor-success-details">
+            <div class="mentor-detail-box">
+                <span class="mentor-detail-label">Name</span>
+                <span class="mentor-detail-value" id="successMentorName">—</span>
+            </div>
+            <div class="mentor-detail-box">
+                <span class="mentor-detail-label">Role</span>
+                <span class="mentor-detail-value" id="successMentorRole">—</span>
+            </div>
+            <div class="mentor-detail-box">
+                <span class="mentor-detail-label">Status</span>
+                <span class="mentor-detail-value mentor-status-badge">Under Review</span>
+            </div>
+        </div>
+
+        <div class="mentor-important-note">
+            ⚠ Save your Application ID. You will need it to track your application status.
+            A confirmation will be sent to your registered email.
+        </div>
+
+        <div class="mentor-success-actions">
+            <a href="homepage.html" class="mentor-action-btn mentor-action-primary">Back to Home</a>
+            <a href="register.html" class="mentor-action-btn mentor-action-secondary">Register as Participant</a>
+        </div>
+
+    </div>
+</section>
+<footer class="footer-section">
+
+    <br>
+    <div class="footer-premium-line">
+
+    <span class="purple"></span>
+    <span class="pink"></span>
+    <span class="orange"></span>
+    <span class="cyan"></span>
+
+</div>
+    <div class="footer-container">
+
+        <div class="footer-left">
+
+            <h2>
+                Nova Nexus'Arena 2027
+            </h2>
+
+            <p>
+                'Crafted by Engineering Minds! <br> 
+            </p>
+            <p>
+            Driven by passionate engineering aspirants,
+    innovators, and creators from across campuses,
+    this event is built to unite students who are ready
+    to learn, compete, and build the future together!
+            </p>
+
+                <div class="footer-socials">
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/instagram.png" alt="Twitter" />
+                </a>
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/github.png" alt="LinkedIn" />
+                </a>
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/whatsapp0.png" alt="Social Media" />
+                </a>
+
+            </div>
+
+        </div>
+
+
+       <div class="footer-right">
+
+
+            <div class="footer-column">
+
+                <div class="footer-heading">
+                    <h4>
+                        Event Details
+                    </h4>
+
+                </div>
+
+                <a href="#" class="event-about">
+                    About the Event
+                </a>
+
+                <a href="#" class="event-schedule">
+                    Download Schedule
+                </a>
+
+                <a href="#" class="event-faq">
+                    Shortlist criteria
+                </a>
+
+                <a href="#" class="event-team">
+                    Judging criteria
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <div class="footer-heading">
+
+
+                    <h4>
+                        Legal & Contact
+                    </h4>
+
+                </div>
+
+                <a href="#" class="legal-code">
+                    Download Brochure
+                </a>
+
+                <a href="#" class="legal-policy">
+                     Download Official Rulebook
+                </a>
+
+                <a href="#" class="legal-contact">
+                    Contact Team
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+
+        <p>
+            © 2027 Tech-Nexus 2027 All rights reserved.
+        </p>
+
+
+
+       <div class="footer-built">
+
+   <a 
+    href="#" 
+    id="adminAccess"
+    style="font-family:'Space Grotesk', sans-serif;"
+>
+    Built by Demon!
+</a>
+</div>
+    </div>
+</footer>
+<div id="notificationToast" class="notification-toast">we'll update soon</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+function copyMentorId(){
+    const id = document.getElementById("mentorApplicationIdDisplay")?.textContent;
+    if(id && id !== "—"){
+        navigator.clipboard.writeText(id).then(()=>{
+            const btn = document.getElementById("mentorCopyBtn");
+            if(btn){ btn.textContent = "Copied!"; setTimeout(()=>{ btn.textContent = "Copy ID"; }, 2000); }
+        });
+    }
+}
+</script>
+<script src="security.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

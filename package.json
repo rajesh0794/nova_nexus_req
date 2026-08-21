@@ -1,0 +1,15 @@
+{
+  "name": "nova-nexus-2027",
+  "version": "1.0.0",
+  "description": "Nova Nexus 2027 Event Website",
+  "private": true,
+  "scripts": {
+    "build": "node build-env.js",
+    "deploy:firebase": "node build-env.js && firebase deploy",
+    "deploy:vercel": "node build-env.js && vercel --prod",
+    "deploy:netlify": "node build-env.js && netlify deploy --prod"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

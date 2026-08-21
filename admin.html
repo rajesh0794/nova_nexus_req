@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Nexus — Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<div class="admin-shell">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+        <div>
+            <p class="eyebrow">Nova Nexus Operations</p>
+            <h1>Admin Dashboard</h1>
+            <p>Manage registrations, export CSV reports, and monitor event metrics.</p>
+        </div>
+        <div class="header-actions">
+            <button id="logoutBtn" class="ghost-btn hidden">Logout</button>
+        </div>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-panel">
+        <div class="panel-card">
+            <h2>Admin Login</h2>
+            <p>Enter your credentials to access the event admin dashboard.</p>
+            <div class="input-grid">
+                <label>Username
+                    <input id="adminUsername" type="text" placeholder="admin" autocomplete="username" />
+                </label>
+                <label>Password
+                    <input id="adminPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+                </label>
+            </div>
+            <button id="loginBtn" class="primary-btn full-width">Access Admin Panel</button>
+            <p id="loginStatus" class="status-text"></p>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <main id="dashboardSection" class="dashboard hidden">
+
+        <!-- SUMMARY CARDS -->
+        <section class="dashboard-summary">
+            <div class="summary-card accent-purple">
+                <span class="summary-label">Total Registrations</span>
+                <strong id="summaryTotal">0</strong>
+            </div>
+            <div class="summary-card accent-blue">
+                <span class="summary-label">Nova Nexus Sprint</span>
+                <strong id="summaryNova">0</strong>
+            </div>
+            <div class="summary-card accent-green">
+                <span class="summary-label">Broken Web Fix</span>
+                <strong id="summaryWebfix">0</strong>
+            </div>
+            <div class="summary-card accent-pink">
+                <span class="summary-label">MindRush Quiz</span>
+                <strong id="summaryMindrush">0</strong>
+            </div>
+        </section>
+
+        <!-- EVENT CARDS -->
+        <section class="event-cards">
+            <article class="event-card">
+                <div class="event-card-icon">🚀</div>
+                <h3>Nova Nexus Sprint</h3>
+                <p class="card-value" id="cardNovaCount">0</p>
+                <p class="card-meta">registrations</p>
+                <p class="card-status" id="cardNovaStatus">0 pending · 0 shortlisted</p>
+            </article>
+            <article class="event-card">
+                <div class="event-card-icon">🛠</div>
+                <h3>Broken Web Fix</h3>
+                <p class="card-value" id="cardWebfixCount">0</p>
+                <p class="card-meta">registrations</p>
+                <p class="card-status" id="cardWebfixStatus">0 pending · 0 shortlisted</p>
+            </article>
+            <article class="event-card">
+                <div class="event-card-icon">🧠</div>
+                <h3>MindRush Quiz</h3>
+                <p class="card-value" id="cardMindrushCount">0</p>
+                <p class="card-meta">registrations</p>
+                <p class="card-status" id="cardMindrushStatus">0 pending · 0 shortlisted</p>
+            </article>
+        </section>
+
+        <!-- RECENT REGISTRATIONS (all events, latest 5) -->
+        <section class="table-panel">
+            <div class="table-header">
+                <div>
+                    <h2>🕐 Recent Registrations</h2>
+                    <p>Latest 5 registrations across all events — sorted by newest first.</p>
+                </div>
+                <button id="refreshAllBtn" class="secondary-btn">↻ Refresh</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Event</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentBody">
+                        <tr><td colspan="7" class="empty-state">Loading recent registrations…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FILTER + ACTIONS -->
+        <section class="dashboard-actions">
+            <div class="action-group">
+                <label for="eventFilter">View Event</label>
+                <select id="eventFilter">
+                    <option value="nova">Nova Nexus 24H Sprint</option>
+                    <option value="webfix">Broken Web Fix Challenge</option>
+                    <option value="mindrush">MindRush Quiz Challenge</option>
+                </select>
+            </div>
+            <div class="action-group action-row">
+                <button id="refreshBtn" class="secondary-btn">↻ Refresh</button>
+                <button id="viewCsvBtn" class="secondary-btn">👁 View CSV</button>
+                <button id="downloadCsvBtn" class="primary-btn">⬇ Download CSV</button>
+            </div>
+        </section>
+
+        <!-- FULL TABLE -->
+        <section class="table-panel">
+            <div class="table-header">
+                <div>
+                    <h2 id="tableTitle">Registrations</h2>
+                    <p id="tableSummary">Select an event and click Refresh.</p>
+                </div>
+            </div>
+            <div class="table-wrapper" id="tableWrapperMain">
+                <table id="mainTable">
+                    <thead id="mainTableHead"></thead>
+                    <tbody id="registrationBody">
+                        <tr><td colspan="10" class="empty-state">No registrations loaded yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CSV PANEL -->
+        <section id="csvPanel" class="csv-panel hidden">
+            <div class="csv-header">
+                <h2>CSV Preview</h2>
+                <button id="closeCsvBtn" class="ghost-btn">✕ Close</button>
+            </div>
+            <textarea id="csvText" readonly></textarea>
+        </section>
+
+    </main>
+</div>
+
+<script src="security.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

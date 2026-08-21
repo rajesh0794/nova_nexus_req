@@ -1,0 +1,54 @@
+Now I can see the current confetti is just a basic single burst. I'll replace it with a rich multi-color falling celebration using the 4 brand colors (blue, red, yellow, green) with a fade-out effect — multiple waves that fall and fade.
+
+Replace basic confetti with multi-wave brand-color celebration — 4 burst waves + continuous fading fall using blue, red, yellow, green.
+
+success.js
+Applied
+Done. Here's exactly what happens now when the success page loads:
+
+Wave sequence:
+
+Timing	What fires
+0ms	Big center burst — 100 particles, wide 90° spread
+300ms	Left + right side bursts — 60 particles each
+600ms	Top-left + top-right corners falling down — 50 each
+900ms	Final wide center shower — 80 particles, 120° spread
+0–3000ms	Continuous gentle rain from random top positions, fading out over 3 seconds
+Colors used — all 4 brand colors:
+
+#4285F4 Blue
+
+#EA4335 Red
+
+#FBBC05 Yellow
+
+#34A853 Green
+
+Particle shapes — mix of squares and circles for variety
+
+The continuous fall uses opacity math so particles gradually reduce from 12/tick down to 0 over 3 seconds — giving that smooth fade-out falling effect you asked for.
+
+mentor.html
+
+form filling need to update as wll
+in
+
+Let me read the current mentor.html to see the full form structure.
+
+1 file read
+mentor.html
+Your message got cut off — "need to update as well in" — it seems like you want to add the confetti celebration to the mentor success section as well (same as success.html), since the mentor form shows an inline success section instead of redirecting.
+
+Let me add the confetti to the mentor success trigger in app.js:
+
+Add confetti celebration to mentor success section with mentor brand colors (purple, pink, yellow, green) — same wave pattern as success.html.
+
+app.js
+Applied
+Now add the confetti CDN script to mentor.html since it needs it for the inline success:
+
+Add canvas-confetti CDN script to mentor.html so confetti works on the inline success section.
+
+mentor.html
+Applied
+Done! But your message got cut off at "need to update as well in" — were you also asking to update something else in the mentor form? Like adding more fields, changing sections, or something specific about the form filling experience? Let me know and I'll fix it right away.

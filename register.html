@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+    <meta http-equiv="Content-Security-Policy"
+        content="
+            default-src 'self';
+            script-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com;
+            style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
+            font-src 'self' https://fonts.gstatic.com;
+            connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://script.google.com;
+            img-src 'self' data:;
+            frame-src 'none';
+            object-src 'none';
+            base-uri 'self';
+            form-action 'self';
+        "
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+
+    <title>Nova-Nexus 2027</title>
+    <link
+        rel="icon"
+        type="image/png"
+        href="./assets/title.png"
+    />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+<nav class="navbar">
+
+        <div class="nav-logo">
+            <img src="./assets/logo.png" alt="logo"/>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="homepage.html">About</a></li>
+            <li><a href="homepage.html#schedule">Schedule</a></li>
+            <li><a href="homepage.html#prizes">Prizes</a></li>
+            <li><a href="homepage.html#mentors">Mentors</a></li>
+            <li><a href="homepage.html#location">Location</a></li>
+            <li><a href="homepage.html#faq">FAQ</a></li>
+            <li><a href="./team.html">Team</a></li>
+            <li class="nav-register-item"><a href="./register.html" class="nav-register-mobile">Register Now</a></li>
+        </ul>
+
+        <a href="#form" class="register-btn">Register Now</a>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </nav>
+
+<section class="register-hero">
+
+
+    <div class="register-content">
+
+
+<div class="register-breadcrumb">
+
+    <a href="homepage.html">Home</a>
+
+    <span>/</span>
+
+    <a href="mentor.html">Mentor</a>
+
+    <span>/</span>
+
+    <strong>Register as Participant</strong>
+
+</div>
+
+
+        <h1>
+            Hackathon Participant Registration
+        </h1>
+
+
+
+    
+        <h2>
+            Build. Scale. Observe. Repeat.
+        </h2>
+
+
+        <p class="event-info">
+
+            <strong>
+                When:
+            </strong>
+
+            Saturday, June 29 | 9 AM  30| 2 PM
+            <strong>
+                Focus:
+            </strong>
+
+            Google Cloud, Gemini & Agentic AI
+
+        </p>
+
+        <p class="event-dates">
+
+            Apply by
+
+            <strong>
+                June 01, 2027
+            </strong>
+
+            · Final confirmations:
+
+            <strong>
+                June 16, 2027
+            </strong>
+
+        </p>
+
+
+        <p class="event-note">
+
+            Submitting this form does not guarantee entry.
+            Watch your inbox for the final confirmation email.
+            The full agenda will be published on the event page shortly.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section class="form-section" id="form">
+
+    <div class="form-container">
+
+        <form id="deployfest-form" class="event-form nova-form active-event">
+
+        <!-- CSRF TOKEN -->
+        <input type="hidden" id="csrfToken" name="csrfToken" />
+
+        <div class="form-header">
+
+            <div class="header-line"></div>
+
+            <h2>
+                Choose Your Battlefield
+            </h2>
+
+            <p>
+                Pick your track and complete your premium entry.
+
+        </div>
+
+        <div class="form-block">
+
+    <h3>
+        Select Your Arena
+    </h3>
+
+    <p class="select-desc">
+        Choose the challenge you want to participate in.
+    </p>
+
+    <div class="select-wrapper">
+
+        <select id="eventSelect" name="eventSelect">
+
+            <option value="nova">
+                Nova Nexus 24H Sprint
+            </option>
+
+            <option value="mindrush">
+                MindRush Quiz Arena
+            </option>
+
+            <option value="webfix">
+                Broken Web Fix Challenge
+            </option>
+        </select>
+    </div>
+</div>
+<div class="form-block event-notice hidden" id="eventNotice">
+    <h3>Coming Soon</h3>
+    <p class="section-desc">
+        MindRush Quiz Arena is not implemented yet.
+        Select Nova Nexus 24H Sprint or Broken Web Fix Challenge to continue registration for now.
+    </p>
+</div>
+<div id="webfixSection" class="event-block hidden">
+<div class="form-block" id="eventSectionBlock">
+          <h3>
+        <p>Broken Web Fix!</p>
+        <br>
+        SECTION 1 · PARTICIPANT IDENTITY
+    </h3>
+    <p class="section-desc" id="eventSectionDescription">
+        Register as a solo participant or team for the Broken Web Fix Challenge.
+    </p>
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <div class="input-grid">
+            <div class="input-group full-width">
+                <label>
+                    Participation Type
+                    <span>*</span>
+                </label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="radio" name="participationType" value="Solo Participant" required>
+                        Solo Participant
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="radio" name="participationType" value="Team Participation">
+                        Team Participation
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Team Size
+                    <span>*</span>
+                </label>
+                <small>
+                    Minimum 1 member · Maximum 3 members
+                </small>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="radio" name="teamSize" value="1 Member" required>
+                        1 Member
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="radio" name="teamSize" value="2 Members">
+                        2 Members
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="radio" name="teamSize" value="3 Members">
+                        3 Members
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Team / Participant Name
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="participantName"
+                    name="participantName"
+                    placeholder="Debug Squad"
+                    required
+                />
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Team Leader / Participant Details
+        </h4>
+        <div class="input-grid">
+            <div class="input-group full-width">
+                <label>
+                    Full Name
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="leaderNameBroken"
+                    name="leaderNameBroken"
+                    placeholder="John Doe"
+                    required
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Email Address
+                    <span>*</span>
+                </label>
+                <input
+                    type="email"
+                    id="leaderEmailBroken"
+                    name="leaderEmailBroken"
+                    placeholder="example@gmail.com"
+                    required
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Phone Number
+                    <span>*</span>
+                </label>
+                <input
+                    type="tel"
+                    id="leaderPhoneBroken"
+                    name="leaderPhoneBroken"
+                    placeholder="+91 9876543210"
+                    required
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    College / Organization
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="leaderCollegeBroken"
+                    name="leaderCollegeBroken"
+                    placeholder="Institution / Company"
+                    required
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    City / State
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="leaderCityBroken"
+                    name="leaderCityBroken"
+                    placeholder="City / State"
+                    required
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    GitHub Profile
+                </label>
+                <input
+                    type="url"
+                    id="leaderGithubBroken"
+                    name="leaderGithubBroken"
+                    placeholder="https://github.com/username"
+                />
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    LinkedIn / Portfolio
+                </label>
+                <input
+                    type="url"
+                    id="leaderLinkedinBroken"
+                    name="leaderLinkedinBroken"
+                    placeholder="https://linkedin.com/in/username"
+                />
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Additional Team Member Details
+        </h4>
+        <p class="sub-desc">
+            Required only for team participation.
+        </p>
+        <div class="input-grid">
+            <div class="input-group">
+                <label>
+                    Member 2 Name
+                </label>
+                <input
+                    type="text"
+                    id="member2NameBroken"
+                    name="member2NameBroken"
+                    placeholder="John Doe"
+                />
+            </div>
+            <div class="input-group">
+                <label>
+                    Member 2 Email
+                </label>
+                <input
+                    type="email"
+                    id="member2EmailBroken"
+                    name="member2EmailBroken"
+                    placeholder="example@gmail.com"
+                />
+            </div>
+            <div class="input-group">
+                <label>
+                    Member 3 Name
+                </label>
+                <input
+                    type="text"
+                    id="member3NameBroken"
+                    name="member3NameBroken"
+                    placeholder="John Doe"
+                />
+            </div>
+            <div class="input-group">
+                <label>
+                    Member 3 Email
+                </label>
+                <input
+                    type="email"
+                    id="member3EmailBroken"
+                    name="member3EmailBroken"
+                    placeholder="example@gmail.com"
+                />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-block">
+    <h3>
+        SECTION 2 · TECHNICAL READINESS
+    </h3>
+    <p class="section-desc">
+        Primary skills, tools, and experience that prepare your team for the Broken Web Fix Challenge.
+    </p>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="primarySkillSet" value="Frontend">
+                Frontend
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="primarySkillSet" value="Backend">
+                Backend
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="primarySkillSet" value="UI / UX">
+                UI / UX
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="primarySkillSet" value="Debugging">
+                Debugging
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="primarySkillSet" value="API Integration">
+                API Integration
+            </label>
+        </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Preferred Development Environment
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="preferredEnvironment" value="VS Code">
+                VS Code
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="preferredEnvironment" value="GitHub">
+                GitHub
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="preferredEnvironment" value="Chrome DevTools">
+                Chrome DevTools
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="preferredEnvironment" value="Postman">
+                Postman
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="preferredEnvironment" value="Firebase Studio">
+                Firebase Studio
+            </label>
+        </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Previous Experience
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="previousExperience" value="First Technical Event">
+                First Technical Event
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="previousExperience" value="Hackathons">
+                Hackathons
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="previousExperience" value="Freelance Projects">
+                Freelance Projects
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="previousExperience" value="Open Source Contributions">
+                Open Source Contributions
+            </label>
+        </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Rapid Debugging Confidence
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="radio" name="debuggingConfidence" value="Beginner" required>
+                Beginner
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="debuggingConfidence" value="Intermediate">
+                Intermediate
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="debuggingConfidence" value="Advanced">
+                Advanced
+            </label>
+        </div>
+    </div>
+</div>
+
+<div class="form-block">
+    <h3>
+        SECTION 3 · FINAL CONFIRMATION
+    </h3>
+    <p class="section-desc">
+        Confirm your participation mode, availability, and agreement to event rules.
+    </p>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Participation Mode
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="radio" name="participationMode" value="Offline Participation" required>
+                Offline Participation
+            </label>
+        </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Availability Confirmation
+            <span>*</span>
+        </h4>
+        <label class="checkbox-item">
+            <input type="checkbox" name="availabilityConfirmation" value="Yes, I can participate throughout the challenge duration." required>
+            Yes, I can participate throughout the challenge duration.
+        </label>
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Final Agreement
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="finalAgreementRules" value="Agree to rules" required>
+                I agree to follow all event rules and guidelines.
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="finalAgreementSelection" value="Understand review" required>
+                I understand that shortlisting is based on submission review.
+            </label>
+        </div>
+    </div>
+    <div class="section-divider"></div>
+    <button type="submit" class="submit-btn">
+        Claim Your Spot
+    </button>
+</div>
+</div>
+
+<div id="mindrushSection" class="event-block hidden">
+<div class="form-block">
+ <h3>
+        <p>MindRush Quiz!</p>
+        <br>
+        SECTION 1 · PARTICIPANT IDENTITY
+    </h3>
+    <p class="section-desc">
+        Register as a solo participant or a 2-member team for the quiz challenge.
+    </p>
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <div class="input-grid">
+            <div class="input-group full-width">
+                <label>
+                    Participation Type
+                    <span>*</span>
+                </label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="radio" name="mindrushParticipationType" value="Solo Participant" required>
+                        Solo Participant
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="radio" name="mindrushParticipationType" value="Team Participation">
+                        Team Participation
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Team Size
+                    <span>*</span>
+                </label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="radio" name="mindrushTeamSize" value="1 Member" required>
+                        1 Member
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="radio" name="mindrushTeamSize" value="2 Members">
+                        2 Members
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>
+                    Team / Participant Name
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="mindrushTeamName"
+                    name="mindrushTeamName"
+                    placeholder="MindStormers"
+                    required
+                />
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Team Leader / Participant Details
+        </h4>
+        <div class="input-grid">
+            <div class="input-group full-width">
+                <label>
+                    Full Name
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="mindrushLeaderName"
+                    name="mindrushLeaderName"
+                    placeholder="John Doe"
+                    required
+                />
+            </div>
+            <div class="input-group full-width">
+                <label>
+                    Email Address
+                    <span>*</span>
+                </label>
+                <input
+                    type="email"
+                    id="mindrushLeaderEmail"
+                    name="mindrushLeaderEmail"
+                    placeholder="example@gmail.com"
+                    required
+                />
+            </div>
+            <div class="input-group full-width">
+                <label>
+                    Phone Number
+                    <span>*</span>
+                </label>
+                <input
+                    type="tel"
+                    id="mindrushLeaderPhone"
+                    name="mindrushLeaderPhone"
+                    placeholder="+91 9876543210"
+                    required
+                />
+            </div>
+            <div class="input-group full-width">
+                <label>
+                    College / Organization
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="mindrushLeaderCollege"
+                    name="mindrushLeaderCollege"
+                    placeholder="Institution / Company"
+                    required
+                />
+            </div>
+            <div class="input-group full-width">
+                <label>
+                    City / State
+                    <span>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="mindrushLeaderCity"
+                    name="mindrushLeaderCity"
+                    placeholder="City / State"
+                    required
+                />
+            </div>
+            <div class="input-group full-width">
+                <label>
+                    LinkedIn / Portfolio
+                </label>
+                <input
+                    type="url"
+                    id="mindrushLeaderLinkedin"
+                    name="mindrushLeaderLinkedin"
+                    placeholder="https://linkedin.com/in/username"
+                />
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Additional Team Member Details
+        </h4>
+        <p class="sub-desc">
+            Required only for team participation.
+        </p>
+        <div class="input-grid">
+            <div class="input-group">
+                <label>
+                    Member 2 Name
+                </label>
+                <input
+                    type="text"
+                    id="mindrushMember2Name"
+                    name="mindrushMember2Name"
+                    placeholder="John Doe"
+                />
+            </div>
+            <div class="input-group">
+                <label>
+                    Member 2 Email
+                </label>
+                <input
+                    type="email"
+                    id="mindrushMember2Email"
+                    name="mindrushMember2Email"
+                    placeholder="example@gmail.com"
+                />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-block">
+    <h3>
+        SECTION 2 · QUIZ PROFILE
+    </h3>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Preferred Quiz Category
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="Technology">
+                Technology
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="AI & Innovation">
+                AI & Innovation
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="Programming">
+                Programming
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="Cybersecurity">
+                Cybersecurity
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="Cloud Computing">
+                Cloud Computing
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="General Aptitude">
+                General Aptitude
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizCategory" value="Mixed Challenge">
+                Mixed Challenge
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Skill Confidence Level
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="radio" name="quizSkillConfidence" value="Beginner" required>
+                Beginner
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="quizSkillConfidence" value="Intermediate">
+                Intermediate
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="quizSkillConfidence" value="Advanced">
+                Advanced
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Previous Quiz / Competition Experience
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizExperience" value="First Quiz Event">
+                First Quiz Event
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizExperience" value="College-Level Competitions">
+                College-Level Competitions
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizExperience" value="National-Level Competitions">
+                National-Level Competitions
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizExperience" value="Hackathons & Technical Events">
+                Hackathons & Technical Events
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Fast Problem Solving Ability
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="radio" name="fastProblemSolving" value="Strong Under Pressure" required>
+                Strong Under Pressure
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="fastProblemSolving" value="Moderate">
+                Moderate
+            </label>
+            <label class="checkbox-item">
+                <input type="radio" name="fastProblemSolving" value="Still Improving">
+                Still Improving
+            </label>
+        </div>
+    </div>
+</div>
+
+<div class="form-block">
+    <h3>
+        SECTION 3 · CHALLENGE READINESS
+    </h3>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Preferred Participation Mode
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="radio" name="quizParticipationMode" value="Offline Participation" required>
+                Offline Participation
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Device Availability
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="deviceAvailability" value="Laptop Available">
+                Laptop Available
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="deviceAvailability" value="Mobile Available">
+                Mobile Available
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="deviceAvailability" value="Stable Internet Access">
+                Stable Internet Access
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Team Collaboration Style
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="collaborationStyle" value="Rapid Discussion">
+                Rapid Discussion
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="collaborationStyle" value="Logical Analysis">
+                Logical Analysis
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="collaborationStyle" value="Divide & Solve">
+                Divide & Solve
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="collaborationStyle" value="Competitive Strategy">
+                Competitive Strategy
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Availability Confirmation
+            <span>*</span>
+        </h4>
+        <label class="checkbox-item">
+            <input type="checkbox" name="mindrushAvailability" value="Yes, our team can participate throughout the complete quiz challenge." required>
+            Yes, our team can participate throughout the complete quiz challenge.
+        </label>
+    </div>
+</div>
+
+<div class="form-block">
+    <h3>
+        SECTION 4 · FINAL CONFIRMATION
+    </h3>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <h4>
+            Quiz Survival Fuel 😄
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizSurvivalFuel" value="Coffee">
+                Coffee
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizSurvivalFuel" value="Tea">
+                Tea
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizSurvivalFuel" value="Snacks">
+                Snacks
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizSurvivalFuel" value="Pure Knowledge">
+                Pure Knowledge
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizSurvivalFuel" value="Last-Minute Guessing">
+                Last-Minute Guessing
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            When the timer hits 5 seconds, your team usually:
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizTimerBehavior" value="Trusts instincts">
+                Trusts instincts
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizTimerBehavior" value="Panics quietly">
+                Panics quietly
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizTimerBehavior" value="Starts random clicking">
+                Starts random clicking
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizTimerBehavior" value="Debates the answer">
+                Debates the answer
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="quizTimerBehavior" value="Somehow gets it correct">
+                Somehow gets it correct
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="sub-section">
+        <h4>
+            Final Agreement
+            <span>*</span>
+        </h4>
+        <div class="checkbox-grid">
+            <label class="checkbox-item">
+                <input type="checkbox" name="mindrushFinalAgreement" value="Agree to quiz rules" required>
+                I agree to follow all event rules and quiz guidelines.
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" name="mindrushOrganizerFinal" value="Organizer decisions final" required>
+                I understand that organizer decisions will be final.
+            </label>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <button type="submit" class="submit-btn">
+        Claim Your Spot
+    </button>
+</div>
+</div>
+    <!-- =====================================================
+         NOVA NEXUS HACKATHONJ REG
+    ====================================================== -->
+
+<div id="nova24sprintSection" class="event-block hidden">
+<div class="form-block">
+    <h3>
+        <p>Nova Nexus 24H Sprint!</p>
+        <br>
+        SECTION 1 · TEAM IDENTITY & REGISTRATION
+    </h3>
+    <p class="section-desc">
+        Register your team details and participant information
+        for the event submission process.
+    </p>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+        <div class="input-grid">
+
+            <div class="input-group">
+
+                <label>
+                    Team Name
+                    <span>*</span>
+                </label>
+
+                <small>
+                    Use the exact same team name across all registrations.
+                </small>
+
+                <input
+                    type="text"
+                    id="teamName"
+                    name="teamName"
+                    placeholder="TechCraftX"
+                    required
+                />
+            </div>
+            <p class="form-note"> <strong>Team Requirement:</strong> Each team must consist of exactly <strong>4 participants</strong> (1 Team Leader + 3 Teammates). 
+                Registrations with fewer or more members will not be accepted. </p>
+            <div class="input-group select-box full-width">
+                <label>
+                    Preferred Development Domain
+                    <span>*</span>
+                </label>
+                <small>
+                    Choose the category that best aligns with your project.
+                </small>
+                <div class="select-wrapper">
+                    <select id="teamDomain" name="teamDomain" required>
+                        <option value="" disabled selected>
+                            Select Development Domain
+                        </option>
+                        <option>
+                            Artificial Intelligence
+                        </option>
+                        <option>
+                            Web Development
+                        </option>
+
+                        <option>
+                            Blockchain
+                        </option>
+
+                        <option>
+                            Cloud Computing
+                        </option>
+
+                        <option>
+                            Cybersecurity
+                        </option>
+
+                        <option>
+                            IoT
+                        </option>
+
+                        <option>
+                            Open Innovation
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+
+        <h4>
+            Team Leader Details
+        </h4>
+
+        <div class="input-grid">
+            <div class="input-group">
+
+                <label>
+                    Full Name
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="leaderName"
+                    name="leaderName"
+                    placeholder="John Doe"
+                    required
+                />
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Email Address
+                    <span>*</span>
+                </label>
+
+                <small>
+                    Use an active email for official communication.
+                </small>
+
+                <input
+                    type="email"
+                    id="leaderEmail"
+                    name="leaderEmail"
+                    placeholder="example@gmail.com"
+                    required
+                />
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Primary Contact Number
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="tel"
+                    id="leaderPhone"
+                    name="leaderPhone"
+                    placeholder="+91 9876543210"
+                    required
+                />
+
+            </div>
+            <div class="input-group">
+
+                <label>
+                    Alternate Contact Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="leaderAltPhone"
+                    name="leaderAltPhone"
+                    placeholder="+91 9876543210"
+                />
+
+            </div>
+            <div class="input-group">
+
+                <label>
+                    College / Organization
+                    <span>*</span>
+                </label>
+
+                <small>
+                    Enter your institution or company name.
+                </small>
+
+                <input
+                    type="text"
+                    id="leaderCollege"
+                    name="leaderCollege"
+                    placeholder="Institution / Company"
+                    required
+                />
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Year of Study
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="leaderYear"
+                    name="leaderYear"
+                    placeholder="3rd Year B.Tech"
+                    required
+                />
+
+            </div>
+            <div class="input-group">
+
+                <label>
+                    City / State
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="leaderCity"
+                    name="leaderCity"
+                    placeholder="City / State"
+                    required
+                />
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    GitHub Profile
+                </label>
+
+                <small>
+                    Share your GitHub profile or repositories.
+                </small>
+
+                <input
+                    type="url"
+                    id="leaderGithub"
+                    name="leaderGithub"
+                    placeholder="https://github.com/username"
+                />
+
+            </div>
+
+            <div class="input-group full-width">
+
+                <label>
+                    LinkedIn / Portfolio
+                </label>
+
+                <small>
+                    Share your professional profile or portfolio.
+                </small>
+
+                <input
+                    type="url"
+                    id="leaderLinkedin"
+                    name="leaderLinkedin"
+                    placeholder="https://linkedin.com/in/username"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="sub-section">
+
+        <h4>
+            Team Member 1
+        </h4>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+
+                <label>
+                    Member Name
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="member1Name"
+                    name="member1Name"
+                    placeholder="John Doe"
+                />
+
+            </div>
+
+
+
+            <div class="input-group">
+
+                <label>
+                    Member Email Address
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="member1Email"
+                    name="member1Email"
+                    placeholder="example@gmail.com"
+                />
+
+            </div>
+            <div class="input-group full-width">
+
+                <label>
+                    GitHub Repository / Profile
+                </label>
+
+                <input
+                    type="url"
+                    id="member1Github"
+                    name="member1Github"
+                    placeholder="https://github.com/username"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="section-divider"></div>
+    <div class="sub-section">
+
+        <h4>
+            Team Member 2
+        </h4>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+
+                <label>
+                    Member Name
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="member2Name"
+                    name="member2Name"
+                    placeholder="John Doe"
+                />
+
+            </div>
+
+
+
+            <div class="input-group">
+
+                <label>
+                    Member Email Address
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="member2Email"
+                    name="member2Email"
+                    placeholder="example@gmail.com"
+                />
+
+            </div>
+
+
+
+            <div class="input-group full-width">
+
+                <label>
+                    GitHub Repository / Profile
+                </label>
+
+                <input
+                    type="url"
+                    id="member2Github"
+                    name="member2Github"
+                    placeholder="https://github.com/username"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="section-divider"></div>
+    <div class="sub-section">
+
+        <h4>
+            Team Member 3
+        </h4>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+
+                <label>
+                    Member Name
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="member3Name"
+                    name="member3Name"
+                    placeholder="John Doe"
+                />
+
+            </div>
+
+
+
+            <div class="input-group">
+
+                <label>
+                    Member Email Address
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="member3Email"
+                    name="member3Email"
+                    placeholder="example@gmail.com"
+                />
+
+            </div>
+
+
+
+            <div class="input-group full-width">
+
+                <label>
+                    GitHub Repository / Profile
+                </label>
+
+                <input
+                    type="url"
+                    id="member3Github"
+                    name="member3Github"
+                    placeholder="https://github.com/username"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="form-block">
+
+    <h3>
+        SECTION 2 · TECHNICAL READINESS
+    </h3>
+
+    <p class="section-desc">
+        This section helps us understand your team's technical expertise,
+        development experience, preferred technologies, and readiness to
+        build an innovative solution during the Nova Nexus 24H Sprint.
+    </p>
+
+    <br>
+
+    <div class="section-divider"></div>
+
+    <div class="input-grid">
+
+        <div class="input-group full-width">
+
+            <label>
+                Primary Skill Set
+                <span>*</span>
+            </label>
+
+            <small>
+                Describe your team's strongest technical skills and areas of expertise.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="primarySkills"
+                name="primarySkills"
+                rows="6"
+                placeholder="Describe your team's strongest technical skills and areas of expertise. Mention programming languages, frameworks, databases, cloud platforms, AI tools, UI/UX experience, or any specialized technologies your team is confident using."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Preferred Tech Stack
+                <span>*</span>
+            </label>
+
+            <small>
+                Explain the technologies your team plans to use.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="techStack"
+                name="techStack"
+                rows="6"
+                placeholder="Explain the technology stack your team plans to use for building the project. Include frontend frameworks, backend technologies, databases, cloud services, APIs, deployment platforms, development tools, and explain why you selected them."
+                required
+            ></textarea>
+
+        </div>
+        <div class="input-group full-width">
+
+            <label>
+                Development Experience
+                <span>*</span>
+            </label>
+
+            <small>
+                Share your team's previous technical experience.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="experience"
+                name="experience"
+                rows="6"
+                placeholder="Share your team's previous development experience, including personal projects, hackathons, internships, freelance work, startup experience, or open-source contributions. Mention notable achievements and technical responsibilities."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Cloud & AI Experience
+            </label>
+
+            <small>
+                Describe your experience with cloud platforms and AI technologies.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="cloudExperience"
+                name="cloudExperience"
+                rows="6"
+                placeholder="Describe your experience with cloud platforms and AI technologies. Include Firebase, Google Cloud, Vertex AI, Gemini API, Docker, CI/CD pipelines, AWS, Azure, or similar tools that your team has worked with."
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Preferred Development Domain
+                <span>*</span>
+            </label>
+
+            <small>
+                Explain which problem domain your team is passionate about.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="preferredDomain"
+                name="preferredDomain"
+                rows="6"
+                placeholder="Explain which problem domain your team is passionate about solving and why. Examples include Artificial Intelligence, Healthcare, Education, FinTech, Cybersecurity, Sustainability, Agriculture, IoT, Blockchain, or Open Innovation."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Team Strength
+                <span>*</span>
+            </label>
+
+            <small>
+                Tell us what makes your team unique.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="teamStrength"
+                name="teamStrength"
+                rows="6"
+                placeholder="Describe what makes your team unique. Explain your collaboration style, communication process, technical strengths, leadership approach, and how your team performs under pressure during deadlines or competitions."
+                required
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <div class="section-divider"></div>
+
+</div>
+<div class="form-block">
+
+    <h3>
+        SECTION 3 · BUILD & EXECUTION
+    </h3>
+
+    <p class="section-desc">
+        This section evaluates your team's execution strategy,
+        technical planning, collaboration process, and readiness
+        to successfully build and deliver a working solution
+        during the Nova Nexus 24H Sprint.
+    </p>
+
+    <br>
+
+    <div class="section-divider"></div>
+    <div class="input-grid">
+        <div class="input-group full-width">
+            <label>
+                Team Execution Plan
+                <span>*</span>
+            </label>
+
+            <small>
+                Describe how responsibilities are divided among team members.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="executionPlan"
+                name="executionPlan"
+                rows="6"
+                placeholder="Explain the responsibilities of each team member and describe how work will be divided during the hackathon. Mention who will handle frontend, backend, AI integration, cloud deployment, UI/UX, database management, testing, and presentation."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Development Workflow
+                <span>*</span>
+            </label>
+
+            <small>
+                Explain your team's development process.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="developmentWorkflow"
+                name="developmentWorkflow"
+                rows="6"
+                placeholder="Describe your team's development workflow. Explain planning, task allocation, Git collaboration strategy, sprint execution, testing methodology, debugging process, and deployment approach during the 24-hour sprint."
+                required
+            ></textarea>
+
+        </div>
+        <div class="input-group full-width">
+
+            <label>
+                Development Environment
+                <span>*</span>
+            </label>
+
+            <small>
+                Tell us about the tools your team regularly uses.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="developmentEnvironment"
+                name="developmentEnvironment"
+                rows="6"
+                placeholder="List and explain the tools your team regularly uses for software development. Include IDEs, version control systems, AI coding assistants, design tools, deployment platforms, testing tools, and collaboration software."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Cloud & Deployment Strategy
+                <span>*</span>
+            </label>
+
+            <small>
+                Describe your deployment and hosting approach.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="deploymentStrategy"
+                name="deploymentStrategy"
+                rows="6"
+                placeholder="Explain how your team plans to deploy and host the final project. Mention services such as Firebase Hosting, Google Cloud Run, Vercel, Netlify, Docker, Kubernetes, CI/CD pipelines, or any cloud infrastructure you intend to use."
+                required
+            ></textarea>
+
+        </div>
+
+
+        <div class="input-group full-width">
+
+            <label>
+                AI / API Integration Experience
+                <span>*</span>
+            </label>
+
+            <small>
+                Share your experience integrating AI models and APIs.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="apiExperience"
+                name="apiExperience"
+                rows="6"
+                placeholder="Describe your experience integrating AI services or third-party APIs into applications. Mention REST APIs, GraphQL, Gemini API, OpenAI API, authentication systems, real-time databases, WebSockets, SDKs, or external services."
+                required
+            ></textarea>
+
+        </div>
+
+
+        <div class="input-group full-width">
+
+            <label>
+                Previous Hackathon Experience
+                <span>*</span>
+            </label>
+
+            <small>
+                Share your previous hackathon journey.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="hackathonExperience"
+                name="hackathonExperience"
+                rows="6"
+                placeholder="Tell us about previous hackathons, coding competitions, innovation challenges, or technical events your team has participated in. Mention awards, recognitions, project outcomes, and lessons learned."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Rapid Execution Strategy
+                <span>*</span>
+            </label>
+
+            <small>
+                Explain how your team will execute within 24 hours.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="rapidExecution"
+                name="rapidExecution"
+                rows="6"
+                placeholder="Explain how your team plans to build, test, debug, optimize, and deliver a functional MVP within the limited hackathon duration. Describe your execution strategy and contingency plans."
+                required
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="sub-section">
+
+        <h4>
+            Team Commitment
+            <span>*</span>
+        </h4>
+
+        <p class="sub-desc">
+            Please confirm your team's commitment for the Nova Nexus 24H Sprint.
+        </p>
+
+        <div class="checkbox-grid">
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="commitAvailability"
+                    name="commitAvailability"
+                    required
+                />
+
+                Our team is available for the complete duration of the hackathon.
+
+            </label>
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="commitParticipation"
+                    name="commitParticipation"
+                    required
+                />
+
+                Our team is committed to actively participating, collaborating,
+                and submitting a functional working prototype.
+
+            </label>
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="commitRules"
+                    name="commitRules"
+                    required
+                />
+
+                Our team agrees to follow all event rules, schedules,
+                evaluation criteria, and organizer guidelines.
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="form-block">
+
+    <h3>
+        SECTION 4 · FINAL ACKNOWLEDGEMENT
+    </h3>
+
+    <p class="section-desc">
+        Share your project's vision and review the final
+        declarations before submitting your application
+        for the Nova Nexus 24H Sprint.
+    </p>
+
+    <br>
+    <div class="section-divider"></div>
+    <div class="input-grid">
+
+
+        <div class="input-group full-width">
+
+            <label>
+                Project Vision & Expected Impact
+                <span>*</span>
+            </label>
+
+            <small>
+                Explain the problem your team aims to solve and
+                the real-world impact your software solution can create.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="projectVision"
+                name="projectVision"
+                rows="7"
+                placeholder="Describe your project's vision, the problem it addresses, your proposed software solution, target users, unique features, and the potential impact it can create."
+                required
+            ></textarea>
+
+        </div>
+
+        <div class="input-group full-width">
+
+            <label>
+                Team Declaration
+                <span>*</span>
+            </label>
+
+            <small>
+                Confirm your team's commitment to ethical software
+                development and responsible participation.
+                (Approximately 150–300 words)
+            </small>
+
+            <textarea
+                id="teamDeclaration"
+                name="teamDeclaration"
+                rows="7"
+                placeholder="Write a short declaration confirming that the information provided in this application is accurate, your team is committed to fair participation, responsible use of AI-assisted development tools, and compliance with all Nova Nexus guidelines and event policies."
+                required
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="section-divider"></div>
+
+
+    <div class="sub-section">
+
+        <h4>
+            Final Confirmation
+            <span>*</span>
+        </h4>
+
+        <p class="sub-desc">
+            Please review and accept the following declarations before submitting your application.
+        </p>
+
+        <div class="checkbox-grid">
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="agreeRules"
+                    name="agreeRules"
+                    required
+                />
+
+                We have read, understood, and agree to comply with the
+                Nova Nexus Code of Conduct, Event Rules,
+                Participation Guidelines, and Submission Policies.
+
+            </label>
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="aiAcknowledgement"
+                    name="aiAcknowledgement"
+                    required
+                />
+
+                We acknowledge that AI-powered development tools,
+                coding assistants, and third-party APIs may be used
+                during development. Our team will review, validate,
+                and take full responsibility for the final software
+                submitted for evaluation.
+
+            </label>
+
+            <label class="checkbox-item">
+
+                <input
+                    type="checkbox"
+                    id="understandSelection"
+                    name="understandSelection"
+                    required
+                />
+
+                We understand that submitting this application does
+                not guarantee final selection and that shortlisted
+                teams will be chosen based on the official evaluation
+                criteria defined by the organizing committee.
+
+            </label>
+
+        </div>
+
+    </div>
+</div>
+
+<br>
+
+<br>
+    <button
+        type="submit"
+        class="submit-btn"
+    >
+
+        Claim Your Spot
+
+    </button>
+
+    </div>
+</div>
+</div>
+</div>
+
+        </form>
+
+    </div>
+</section>
+<br>
+<footer class="footer-section">
+
+    <br>
+    <div class="footer-premium-line">
+
+    <span class="purple"></span>
+    <span class="pink"></span>
+    <span class="orange"></span>
+    <span class="cyan"></span>
+
+</div>
+
+    <div class="footer-container">
+        <div class="footer-left">
+
+            <h2>
+                Nova Nexus'Arena 2027
+            </h2>
+
+            <p>
+                'Crafted by Engineering Minds! <br> 
+            </p>
+            <p>
+            Driven by passionate engineering aspirants,
+    innovators, and creators from across campuses,
+    this event is built to unite students who are ready
+    to learn, compete, and build the future together!
+            </p>
+                <div class="footer-socials">
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/instagram.png" alt="Twitter" />
+                </a>
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/github.png" alt="LinkedIn" />
+                </a>
+
+                <a href="#" class="social-logo">
+                    <img src="./assets/footer/whatsapp0.png" alt="Social Media" />
+                </a>
+
+            </div>
+
+        </div>
+
+
+       <div class="footer-right">
+
+
+            <div class="footer-column">
+
+                <div class="footer-heading">
+                    <h4>
+                        Event Details
+                    </h4>
+
+                </div>
+
+                <a href="#" class="event-about">
+                    About the Event
+                </a>
+
+                <a href="#" class="event-schedule">
+                    Download Schedule
+                </a>
+
+                <a href="#" class="event-faq">
+                    Shortlist criteria
+                </a>
+
+                <a href="#" class="event-team">
+                    Judging criteria
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <div class="footer-heading">
+
+
+                    <h4>
+                        Legal & Contact
+                    </h4>
+
+                </div>
+
+                <a href="#" class="legal-code">
+                    Download Brochure
+                </a>
+
+                <a href="#" class="legal-policy">
+                     Download Official Rulebook
+                </a>
+
+                <a href="#" class="legal-contact">
+                    Contact Team
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2027 Tech-Nexus 2027 All rights reserved.
+        </p>
+
+
+
+       <div class="footer-built">
+
+   <a 
+    href="#" 
+    id="adminAccess"
+    style="font-family:'Space Grotesk', sans-serif;"
+>
+    Built by Demon!
+</a>
+</div>
+    </div>
+</footer>
+    <script src="security.js"></script>
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>

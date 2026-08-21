@@ -1,0 +1,130 @@
+/* =========================================================
+   MODERN INPUT STYLE
+========================================================= */
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+
+    width:100%;
+
+    background:var(--white);
+
+    border:var(--border);
+
+    padding:0 20px;
+
+    height:72px;
+
+    font-size:16px;
+
+    color:var(--text);
+
+    font-family:var(--font-sub);
+
+    transition:var(--transition);
+
+    outline:none;
+
+    box-shadow:var(--shadow-sm);
+}
+
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.input-group textarea{
+
+    min-height:140px;
+
+    padding:18px 20px;
+
+    resize:vertical;
+
+    line-height:1.8;
+}
+
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+
+    border-color:var(--blue);
+
+    box-shadow:var(--shadow-md);
+}
+
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.input-group{
+
+    position:relative;
+}
+
+.input-group select{
+
+    appearance:none;
+
+    cursor:pointer;
+
+    padding-right:60px;
+}
+
+
+
+/* =========================================================
+   SELECT ICON
+========================================================= */
+
+.input-group.select-box::after{
+
+    content:'⌵';
+
+    position:absolute;
+
+    top:58px;
+
+    right:24px;
+
+    transform:translateY(-50%);
+
+    font-size:24px;
+
+    color:var(--gray);
+
+    pointer-events:none;
+}
+
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px){
+
+    .input-group input,
+    .input-group textarea,
+    .input-group select{
+
+        height:64px;
+
+        font-size:14px;
+    }
+
+    .input-group textarea{
+
+        min-height:120px;
+    }
+}
