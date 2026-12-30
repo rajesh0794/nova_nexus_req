@@ -18,9 +18,11 @@ Copy-Item -LiteralPath (Join-Path $projectRoot "assets") -Destination $resolvedO
 Copy-Item -LiteralPath (Join-Path $projectRoot "font") -Destination $resolvedOutput -Recurse
 New-Item -ItemType Directory -Path (Join-Path $resolvedOutput "backend") | Out-Null
 Copy-Item -LiteralPath (Join-Path $projectRoot "backend\firebaseconfig.js") -Destination (Join-Path $resolvedOutput "backend\firebaseconfig.js")
+if (-not (Test-Path -LiteralPath (Join-Path $projectRoot "env.js"))) { throw "env.js is missing. Run npm run build to generate it first." }
+Copy-Item -LiteralPath (Join-Path $projectRoot "env.js") -Destination (Join-Path $resolvedOutput "env.js")
 
 $htmlFiles = @("index.html", "homepage.html", "register.html", "mentor.html", "team.html", "success.html", "admin.html")
-$scriptFiles = @("app.js", "admin.js", "success.js", "security.js")
+$scriptFiles = @("app.js", "admin.js", "success.js", "security.js", "sanitize.js")
 $styleFiles = @("home.css", "admin.css", "mentor.css", "Untitled-1.css")
 
 foreach ($file in $htmlFiles) {
