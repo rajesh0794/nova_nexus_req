@@ -9,9 +9,10 @@ coverage/
 # Local configuration and credentials
 .env
 .env.*
-!.env.example
 env.js
 serviceAccountKey.json
+*.pem
+*.key
 
 # Logs and editor/system files
 *.log

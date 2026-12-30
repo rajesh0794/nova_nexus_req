@@ -92,7 +92,7 @@ Registration and admin features depend on Firebase configuration, network access
    ```
 
 3. Run `npm run build` to generate the local `env.js` file. This step generates configuration; it does not build the full static site.
-4. From `html-site`, run `python -m http.server 8000`, then open `http://localhost:8000/`. The entry page redirects to the home page. Use Ctrl+C to stop the server.
+4. From `html-site`, run `npm start`, then open `http://localhost:8000/`. The entry page redirects to the home page. Use Ctrl+C to stop the server.
 
 The optional `build-production.ps1` creates a `dist/` folder and invokes minification tools through `npx`. It requires a generated `env.js` and may need network access to obtain those tools.
 
@@ -101,3 +101,5 @@ The optional `build-production.ps1` creates a `dist/` folder and invokes minific
 Set the hosting project root to `frontend` for React or `html-site` for the HTML version. React uses client-side routes, so the host must serve the app entry point for those routes. Deploying from the repository root will not serve either version correctly without additional configuration.
 
 Keep `.env` files and Firebase service-account keys out of Git. Values used in browser code, including generated `env.js` and Vite variables, can be seen by visitors and must not contain secrets. Firestore rules must protect registration and administrative data. The current admin flow reads credentials in client code and should be replaced with Firebase Authentication and server-enforced authorization before relying on it for sensitive data.
+
+The HTML site serves generated `env.js` to browsers, and React embeds `VITE_` variables in its bundle. These values, including any Apps Script URL placed there, are visible to visitors. Use a server-side proxy and server-only environment variables for any value that must remain private. Local `.env` files and private keys are excluded from Git and deployment; this does not hide files from other users of the computer or remove values from Git history.

@@ -7,7 +7,8 @@
     "build": "node build-env.js",
     "deploy:firebase": "node build-env.js && firebase deploy",
     "deploy:vercel": "node build-env.js && vercel --prod",
-    "deploy:netlify": "node build-env.js && netlify deploy --prod"
+    "deploy:netlify": "node build-env.js && netlify deploy --prod",
+    "start": "node server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5"
