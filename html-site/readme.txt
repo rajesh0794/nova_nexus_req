@@ -203,19 +203,18 @@ node admin.js
 --------------------------------------------------------------------------------
 ORGANIZER TEAM
 --------------------------------------------------------------------------------
-
-Nanda Kumar T       — Event President
-Gnanadeepak KM      — Technical Lead
-Akash P             — Operations Head
-Charan Tej KM       — Community Lead
-Rajesh S            — Development Lead
-Sree Harsha         — Creative Director
-Somu Sekhar M       — Arena Coordinator
-Nikhil Kumar S      — Event Coordinator
-Koti K              — Sponsorship Lead
-Durga Prasad R      — Marketing Head
-Lokesh P            — Outreach Coordinator
-
+Member 1 — Event President
+Member 2 — Technical Lead
+Member 3 — Operations Head
+Member 4 — Community Lead
+Member 5 — Development Lead
+Member 6 — Creative Director
+Member 7 — Arena Coordinator
+Member 8 — Event Coordinator
+Member 9 — Sponsorship Lead
+Member 10 — Marketing Head
+Member 11 — Outreach Coordinator
+Member 12 — Core Event Support
 
 --------------------------------------------------------------------------------
 SCHEDULE SUMMARY
